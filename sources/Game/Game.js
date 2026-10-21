@@ -30,6 +30,8 @@ import { Modals } from './Modals.js'
 import { PhysicsVehicle } from './Physics/PhysicsVehicle.js'
 import { PhysicsWireframe } from './Physics/PhysicsWireframe.js'
 import { Zones } from './Zones.js'
+import { Territory } from './Territory.js'
+import { TerritoryFence } from './World/TerritoryFence.js'
 import { Overlay } from './Overlay.js'
 import { Tornado } from './Tornado.js'
 import { InteractivePoints } from './InteractivePoints.js'
@@ -174,6 +176,8 @@ export class Game
                 [ 'timeMachineScreenMGSTexture',           `timeMachine/timeMachineScreenMGS.${compressedTextureExtension}${cb}`,                compressedTextureFormat, (resource) => { resource.minFilter = THREE.NearestFilter; resource.magFilter = THREE.NearestFilter; resource.generateMipmaps = false; resource.wrapS = THREE.ClampToEdgeWrapping; resource.wrapT = THREE.ClampToEdgeWrapping; resource.colorSpace = THREE.SRGBColorSpace; } ],
                 [ 'timeMachineScreenFolioTexture',         `timeMachine/timeMachineScreenFolio.${compressedTextureExtension}${cb}`,              compressedTextureFormat, (resource) => { resource.minFilter = THREE.NearestFilter; resource.magFilter = THREE.NearestFilter; resource.generateMipmaps = false; resource.wrapS = THREE.ClampToEdgeWrapping; resource.wrapT = THREE.ClampToEdgeWrapping; resource.colorSpace = THREE.SRGBColorSpace; } ],
                 [ 'characterModel',                        `character/character${compressedModelSuffix}.glb${cb}`,                               'gltf' ],
+                [ 'pandoraFenceModel', `fences/bambooFence.glb${cb}`, 'gltf' ],
+               
             ],
             (toLoad, total) =>
             {
@@ -190,6 +194,8 @@ export class Game
         this.wireframe = new PhysicsWireframe()
         this.physicalVehicle = new PhysicsVehicle()
         this.zones = new Zones()
+        this.territory = new Territory()
+        this.territoryFence = new TerritoryFence()
         this.player = new Player()
         this.character = new Character()
         this.closingManager = new ClosingManager()
